@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SO WEB | Web制作</title>
+
+  <style>
+
+    /* ==============================
+       基本設定
+    ============================== */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family:
+        Arial,
+        "Helvetica Neue",
+        "Hiragino Kaku Gothic ProN",
+        "Yu Gothic",
+        sans-serif;
+
+      background: #f5f7f9;
+      color: #15232d;
+      line-height: 1.7;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+
+    /* ==============================
+       ヘッダー
+    ============================== */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+
+      width: 100%;
+
+      z-index: 1000;
+
+      background: rgba(5, 20, 30, 0.82);
+
+      backdrop-filter: blur(10px);
+
+      border-bottom:
+        1px solid rgba(255,255,255,0.1);
+    }
+
+    .navbar {
+      height: 72px;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: white;
+
+      font-size: 23px;
+      font-weight: bold;
+      letter-spacing: 2px;
+
+      text-decoration: none;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+
+      gap: 28px;
+
+      margin: 0;
+      padding: 0;
+
+      list-style: none;
+    }
+
+    .nav-menu a {
+      color: white;
+
+      font-size: 14px;
+      font-weight: bold;
+
+      text-decoration: none;
+
+      transition: 0.3s;
+    }
+
+    .nav-menu a:hover {
+      color: #55d5ff;
+    }
+
+    .nav-contact {
+      border: 1px solid white;
+
+      padding: 9px 18px;
+
+      border-radius: 30px;
+    }
+
+
+    /* ==============================
+       HERO
+    ============================== */
+
+    .hero {
+      min-height: 100vh;
+
+      display: flex;
+      align-items: center;
+
+      padding-top: 120px;
+
+      color: white;
+
+      background:
+        linear-gradient(
+          90deg,
+          rgba(4,16,26,0.90) 0%,
+          rgba(4,16,26,0.68) 48%,
+          rgba(4,16,26,0.20) 100%
+        ),
+        url("umi.jpg");
+
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .hero-label {
+      margin: 0 0 18px;
+
+      color: #59d6ff;
+
+      font-size: 14px;
+      font-weight: bold;
+
+      letter-spacing: 4px;
+    }
+
+    .hero h1 {
+      margin: 0;
+
+      font-size: clamp(52px, 8vw, 90px);
+
+      line-height: 1;
+
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: #59d6ff;
+    }
+
+    .hero-lead {
+      margin-top: 30px;
+
+      font-size: clamp(19px, 2vw, 25px);
+
+      font-weight: bold;
+
+      line-height: 1.8;
+    }
+
+    .hero-description {
+      max-width: 600px;
+
+      margin-top: 15px;
+
+      color: rgba(255,255,255,0.8);
+
+      font-size: 16px;
+    }
+
+    .buttons {
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 15px;
+
+      margin-top: 35px;
+    }
+
+    .button {
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+
+      min-height: 52px;
+
+      padding: 0 28px;
+
+      border-radius: 50px;
+
+      font-weight: bold;
+
+      text-decoration: none;
+
+      transition: 0.3s;
+    }
+
+    .button-main {
+      background: #08a6e5;
+
+      color: white;
+
+      box-shadow:
+        0 10px 30px rgba(0,150,220,0.3);
+    }
+
+    .button-main:hover {
+      background: #078bc0;
+
+      transform: translateY(-3px);
+    }
+
+    .button-sub {
+      color: white;
+
+      border:
+        1px solid rgba(255,255,255,0.7);
+    }
+
+    .button-sub:hover {
+      color: #15232d;
+
+      background: white;
+
+      transform: translateY(-3px);
+    }
+
+
+    /* ==============================
+       セクション共通
+    ============================== */
+
+    .section-label {
+      margin: 0 0 8px;
+
+      color: #009bd8;
+
+      font-size: 13px;
+      font-weight: bold;
+
+      letter-spacing: 3px;
+    }
+
+    .section-title {
+      margin: 0;
+
+      color: #102532;
+
+      font-size: clamp(34px, 5vw, 50px);
+
+      line-height: 1.2;
+    }
+
+    .section-text {
+      max-width: 650px;
+
+      margin: 18px 0 50px;
+
+      color: #65747e;
+    }
+
+
+    /* ==============================
+       SERVICE
+    ============================== */
+
+    .service {
+      background: white;
+    }
+
+    .service-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 22px;
+    }
+
+    .service-card {
+      padding: 35px;
+
+      background: white;
+
+      border:
+        1px solid #e2e8ec;
+
+      border-radius: 22px;
+
+      box-shadow:
+        0 14px 40px rgba(20,50,70,0.06);
+
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+
+      box-shadow:
+        0 20px 45px rgba(20,50,70,0.12);
+    }
+
+    .number {
+      color: #00a6e5;
+
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .service-card h3 {
+      margin: 18px 0 12px;
+
+      font-size: 23px;
+    }
+
+    .service-card p {
+      margin: 0;
+
+      color: #687680;
+    }
+
+
+    /* ==============================
+       WORKS
+    ============================== */
+
+    .works {
+      background: #eef3f6;
+    }
+
+    .works-grid {
+      display: grid;
+
+      grid-template-columns:
+        1.2fr 0.8fr;
+
+      gap: 25px;
+    }
+
+    .work-card {
+      overflow: hidden;
+
+      background: white;
+
+      border-radius: 24px;
+
+      box-shadow:
+        0 15px 40px rgba(20,50,70,0.08);
+    }
+
+    .work-image {
+      min-height: 330px;
+
+      background:
+        linear-gradient(
+          rgba(0,20,30,0.05),
+          rgba(0,20,30,0.35)
+        ),
+        url("umi.jpg");
+
+      background-size: cover;
+      background-position: center;
+    }
+
+    .work-coming {
+      min-height: 330px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background:
+        linear-gradient(
+          135deg,
+          #061d2a,
+          #0878a8
+        );
+
+      color: white;
+
+      font-size: 14px;
+      font-weight: bold;
+
+      letter-spacing: 3px;
+    }
+
+    .work-content {
+      padding: 28px;
+    }
+
+    .work-tag {
+      display: inline-block;
+
+      padding: 5px 11px;
+
+      margin-bottom: 12px;
+
+      border-radius: 30px;
+
+      background: #e4f8ff;
+
+      color: #007fab;
+
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .work-content h3 {
+      margin: 0;
+
+      font-size: 23px;
+    }
+
+    .work-content p {
+      color: #687680;
+
+      margin-bottom: 0;
+    }
+
+
+    /* ==============================
+       PRICE
+    ============================== */
+
+    .price {
+      background: white;
+    }
+
+    .price-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 22px;
+    }
+
+    .price-card {
+      position: relative;
+
+      padding: 38px 30px;
+
+      border:
+        1px solid #e2e8ec;
+
+      border-radius: 22px;
+
+      background: white;
+    }
+
+    .price-card.main {
+      border:
+        2px solid #00a6e5;
+
+      box-shadow:
+        0 18px 45px rgba(0,150,210,0.12);
+    }
+
+    .recommend {
+      position: absolute;
+
+      top: -14px;
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      padding: 5px 15px;
+
+      border-radius: 30px;
+
+      background: #00a6e5;
+
+      color: white;
+
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .price-card h3 {
+      margin-top: 0;
+
+      font-size: 22px;
+    }
+
+    .price-number {
+      margin: 10px 0 18px;
+
+      color: #102532;
+
+      font-size: 34px;
+      font-weight: bold;
+    }
+
+    .price-number span {
+      font-size: 14px;
+
+      color: #77848c;
+    }
+
+    .price-card p {
+      color: #687680;
+    }
+
+    .price-note {
+      margin-top: 25px;
+
+      color: #78858d;
+
+      font-size: 13px;
+    }
+
+
+    /* ==============================
+       FLOW
+    ============================== */
+
+    .flow {
+      background: #0c2230;
+
+      color: white;
+    }
+
+    .flow .section-title {
+      color: white;
+    }
+
+    .flow .section-text {
+      color:
+        rgba(255,255,255,0.65);
+    }
+
+    .flow-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(5, 1fr);
+
+      gap: 15px;
+    }
+
+    .flow-card {
+      padding: 25px 18px;
+
+      border:
+        1px solid rgba(255,255,255,0.1);
+
+      border-radius: 18px;
+
+      background:
+        rgba(255,255,255,0.04);
+    }
+
+    .flow-step {
+      color: #58d6ff;
+
+      font-size: 12px;
+      font-weight: bold;
+
+      letter-spacing: 2px;
+    }
+
+    .flow-card h3 {
+      margin: 10px 0;
+
+      font-size: 18px;
+    }
+
+    .flow-card p {
+      margin: 0;
+
+      color:
+        rgba(255,255,255,0.65);
+
+      font-size: 13px;
+    }
+
+
+    /* ==============================
+       ABOUT
+    ============================== */
+
+    .about {
+      background: #f5f7f9;
+    }
+
+    .about-grid {
+      display: grid;
+
+      grid-template-columns:
+        0.8fr 1.2fr;
+
+      gap: 60px;
+
+      align-items: center;
+    }
+
+    .about-image {
+      min-height: 470px;
+
+      border-radius: 28px;
+
+      background:
+        linear-gradient(
+          rgba(0,0,0,0.05),
+          rgba(0,0,0,0.25)
+        ),
+        url("umi.jpg");
+
+      background-size: cover;
+      background-position: center;
+
+      box-shadow:
+        0 20px 50px rgba(20,50,70,0.14);
+    }
+
+    .about-content h2 {
+      margin: 0 0 20px;
+
+      font-size: 42px;
+    }
+
+    .about-content p {
+      color: #65747e;
+    }
+
+    .skills {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, 1fr);
+
+      gap: 13px;
+
+      margin-top: 28px;
+    }
+
+    .skill {
+      padding: 15px;
+
+      background: white;
+
+      border-radius: 14px;
+
+      font-size: 14px;
+      font-weight: bold;
+
+      box-shadow:
+        0 10px 30px rgba(20,50,70,0.05);
+    }
+
+
+    /* ==============================
+       CONTACT
+    ============================== */
+
+    .contact {
+      text-align: center;
+
+      color: white;
+
+    background:
+      linear-gradient(
+        rgba(4,20,31,0.88),
+        rgba(4,20,31,0.88)
+      ),
+      url("umi.jpg");
+
+    background-size: cover;
+    background-position: center;
+  }
+
+  .contact-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .contact h2 {
+    margin: 0;
+    font-size: clamp(38px, 6vw, 60px);
+    line-height: 1.2;
+  }
+
+  .contact p {
+    margin-top: 22px;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .contact .buttons {
+    justify-content: center;
+  }
+
+
+  /* ==============================
+     FOOTER
+  ============================== */
+
+  footer {
+    padding: 28px 20px;
+    background: #06141e;
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    font-size: 13px;
+  }
+
+
+  /* ==============================
+     スマホ対応
+  ============================== */
+
+  @media (max-width: 900px) {
+
+    .nav-menu {
+      display: none;
+    }
+
+    .service-grid,
+    .price-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .works-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .flow-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+
+  @media (max-width: 600px) {
+
+    .container {
+      width: calc(100% - 28px);
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    .hero {
+      min-height: 95vh;
+
+      background:
+        linear-gradient(
+          rgba(4,16,26,0.72),
+          rgba(4,16,26,0.72)
+        ),
+        url("umi.jpg");
+
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero h1 {
+      font-size: 50px;
+    }
+
+    .buttons {
+      flex-direction: column;
+    }
+
+    .button {
+      width: 100%;
+    }
+
+    .flow-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .skills {
+      grid-template-columns: 1fr;
+    }
+
+    .about-image {
+      min-height: 350px;
+    }
+  }
+
+</style>
+</head>
+
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="container">
+
+      <nav class="navbar">
+
+        <a href="#home" class="logo">
+          SO WEB.
+        </a>
+
+        <ul class="nav-menu">
+
+          <li>
+            <a href="#service">SERVICE</a>
+          </li>
+
+          <li>
+            <a href="#works">WORKS</a>
+          </li>
+
+          <li>
+            <a href="#price">PRICE</a>
+          </li>
+
+          <li>
+            <a href="#about">ABOUT</a>
+          </li>
+
+          <li>
+            <a href="#contact" class="nav-contact">
+              CONTACT
+            </a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <main>
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+      <div class="container">
+
+        <div class="hero-content">
+
+          <p class="hero-label">
+            WEB DESIGN × CHALLENGE
+          </p>
+
+          <h1>
+            Build Your<br>
+            <span>Next Wave.</span>
+          </h1>
+
+          <p class="hero-lead">
+            小規模事業者・個人向けに、<br>
+            シンプルで伝わるWebサイトを制作します。
+          </p>
+
+          <p class="hero-description">
+            「ホームページが欲しいけれど、
+            どこに頼めばいいかわからない」
+            そんな方にも分かりやすく、
+            丁寧なWeb制作を心がけています。
+          </p>
+
+          <div class="buttons">
+
+            <a href="#works" class="button button-main">
+              制作実績を見る
+            </a>
+
+            <a href="#contact" class="button button-sub">
+              相談する
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SERVICE -->
+
+    <section class="service" id="service">
+
+      <div class="container">
+
+        <p class="section-label">
+          SERVICE
+        </p>
+
+        <h2 class="section-title">
+          できること
+        </h2>
+
+        <p class="section-text">
+          個人・小規模事業者向けに、
+          シンプルで見やすいWebサイトを制作します。
+        </p>
+
+
+        <div class="service-grid">
+
+          <div class="service-card">
+
+            <span class="number">
+              01
+            </span>
+
+            <h3>
+              ホームページ制作
+            </h3>
+
+            <p>
+              会社やサービスの魅力が
+              分かりやすく伝わる
+              Webサイトを制作します。
+            </p>
+
+          </div>
+
+
+          <div class="service-card">
+
+            <span class="number">
+              02
+            </span>
+
+            <h3>
+              LP制作
+            </h3>
+
+            <p>
+              商品・サービス紹介に適した
+              1ページ構成のサイトを制作します。
+            </p>
+
+          </div>
+
+
+          <div class="service-card">
+
+            <span class="number">
+              03
+            </span>
+
+            <h3>
+              修正・更新
+            </h3>
+
+            <p>
+              文章変更・画像差し替え・
+              HTML/CSSによる簡単な修正に対応します。
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- WORKS -->
+
+    <section class="works" id="works">
+
+      <div class="container">
+
+        <p class="section-label">
+          WORKS
+        </p>
+
+        <h2 class="section-title">
+          制作実績
+        </h2>
+
+        <p class="section-text">
+          学習・制作を通して作成した
+          Webサイトを掲載しています。
+        </p>
+
+
+        <div class="works-grid">
+
+          <article class="work-card">
+
+            <div class="work-image"></div>
+
+            <div class="work-content">
+
+              <span class="work-tag">
+                ORIGINAL WEBSITE
+              </span>
+
+              <h3>
+                Surfing Website
+              </h3>
+
+              <p>
+                サーフィンをテーマにした
+                オリジナルWebサイト。
+                写真を活かしたデザインと
+                スマートフォン表示を意識して制作しました。
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <article class="work-card">
+
+            <div class="work-coming">
+              NEXT PROJECT
+            </div>
+
+            <div class="work-content">
+
+              <span class="work-tag">
+                COMING SOON
+              </span>
+
+              <h3>
+                New Website
+              </h3>
+
+              <p>
+                新しいWebサイトを制作し、
+                今後こちらに実績を追加していきます。
+              </p>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PRICE -->
+
+    <section class="price" id="price">
+
+      <div class="container">
+
+        <p class="section-label">
+          PRICE
+        </p>
+
+        <h2 class="section-title">
+          料金目安
+        </h2>
+
+        <p class="section-text">
+          制作内容によって変わるため、
+          詳細はご相談ください。
+        </p>
+
+
+        <div class="price-grid">
+
+          <div class="price-card">
+
+            <h3>Web修正</h3>
+
+            <div class="price-number">
+              ¥3,000
+              <span>〜</span>
+            </div>
+
+            <p>
+              文章変更・画像差し替え・
+              簡単なデザイン修正など。
+            </p>
+
+          </div>
+
+
+          <div class="price-card main">
+
+            <div class="recommend">
+              RECOMMENDED
+            </div>
+
+            <h3>LP制作</h3>
+
+            <div class="price-number">
+              ¥30,000
+              <span>〜</span>
+            </div>
+
+            <p>
+              商品・サービスを紹介する
+              1ページ構成のWebサイト制作。
+            </p>
+
+          </div>
+
+
+          <div class="price-card">
+
+            <h3>Webサイト制作</h3>
+
+            <div class="price-number">
+              ¥50,000
+              <span>〜</span>
+            </div>
+
+            <p>
+              会社紹介・サービス紹介などを含む
+              Webサイトを制作します。
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <p class="price-note">
+          ※ 料金は目安です。
+          ページ数・内容・必要な機能によって変わります。
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- FLOW -->
+
+    <section class="flow">
+
+      <div class="container">
+
+        <p class="section-label">
+          FLOW
+        </p>
+
+        <h2 class="section-title">
+          制作の流れ
+        </h2>
+
+        <p class="section-text">
+          初めて依頼する方にも
+          分かりやすく進めます。
+        </p>
+
+
+        <div class="flow-grid">
+
+          <div class="flow-card">
+            <span class="flow-step">STEP 01</span>
+            <h3>お問い合わせ</h3>
+            <p>制作したい内容をご相談ください。</p>
+          </div>
+
+          <div class="flow-card">
+            <span class="flow-step">STEP 02</span>
+            <h3>ヒアリング</h3>
+            <p>目的やデザインを確認します。</p>
+          </div>
+
+          <div class="flow-card">
+            <span class="flow-step">STEP 03</span>
+            <h3>制作</h3>
+            <p>内容をもとに制作を進めます。</p>
+          </div>
+
+          <div class="flow-card">
+            <span class="flow-step">STEP 04</span>
+            <h3>確認・修正</h3>
+            <p>ご確認後、必要箇所を修正します。</p>
+          </div>
+
+          <div class="flow-card">
+            <span class="flow-step">STEP 05</span>
+            <h3>納品</h3>
+            <p>最終確認後に納品します。</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+      <div class="container">
+
+        <div class="about-grid">
+
+          <div class="about-image"></div>
+
+
+          <div class="about-content">
+
+            <p class="section-label">
+              ABOUT ME
+            </p>
+
+            <h2>
+              SO / Web Creator
+            </h2>
+
+            <p>
+              HTML・CSSを中心に
+              Webサイト制作を行っています。
+            </p>
+
+            <p>
+              サーフィンが好きで、
+              海のようにシンプルで
+              開放感のあるデザインが好きです。
+            </p>
+
+            <p>
+              一つひとつの制作に丁寧に向き合い、
+              お客様のイメージを
+              Webサイトとして形にすることを
+              大切にしています。
+            </p>
+
+
+            <div class="skills">
+
+              <div class="skill">
+                HTML / CSS
+              </div>
+
+              <div class="skill">
+                Responsive Design
+              </div>
+
+              <div class="skill">
+                Web Design
+              </div>
+
+              <div class="skill">
+                丁寧な対応
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+
+      <div class="container">
+
+        <div class="contact-inner">
+
+          <p class="section-label">
+  CONTACT
+</p>
+
+<h2>
+  まずはお気軽に<br>
+  ご相談ください。
+</h2>
+
+<p>
+  Webサイト制作・LP制作・Webサイト修正など、<br>
+  小さなご相談からでも対応します。
+</p>
+
+<div class="buttons">
+
+  <a
+    href="https://www.instagram.com/ks24sou"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="button button-main"
+  >
+    Instagramで相談
+  </a>
+
+</div>
+
+</div>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+  © 2026 SO WEB. All Rights Reserved.
+</footer>
+
+</body>
+</html>
